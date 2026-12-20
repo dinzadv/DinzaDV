@@ -53,7 +53,7 @@ function profileOf(session){
   const provider=u.app_metadata&&u.app_metadata.provider;
   if(!PROVIDERS.includes(provider))return null;
   const m=u.user_metadata||{};
-  const raw=m.full_name||m.name||m.user_name||(m.custom_claims&&m.custom_claims.global_name)||'Usuario';
+  const raw=(m.custom_claims&&m.custom_claims.global_name)||m.full_name||m.name||m.user_name||'Usuario';
   const name=String(raw).replace(/[<>&"']/g,'').trim().slice(0,32)||'Usuario';
   return{provider,name};
 }
@@ -88,6 +88,12 @@ async function reviews(method,path,body){
     if(error)throw mkErr(500,'No se pudieron cargar las reseñas.');
     return{reviews:(data||[]).map(reviewView)};
   }
+  if(method==='GET'&&parts.length===1&&parts[0]==='mine'){
+    if(!current)return{has:false};
+    const{data,error}=await sb.rpc('my_review_exists');
+    if(error)throw mkErr(500,'No se pudo comprobar tu reseña.');
+    return{has:data===true};
+  }
   if(method==='GET'&&parts.length===2&&parts[1]==='has'){
     const{data,error}=await sb.from('reviews').select('id').eq('order_id',parts[0]).limit(1);
     if(error)throw mkErr(500,'No se pudo comprobar la reseña.');
@@ -101,7 +107,7 @@ async function reviews(method,path,body){
     if(text.length<5)throw mkErr(400,'Cuéntanos tu experiencia: escribe al menos 5 caracteres.');
     const{data,error}=await sb.from('reviews').insert({order_id:String(b.orderId||''),order_key:String(b.key||''),rating,text:text.slice(0,500)}).select('id,name,provider,rating,text,created_at').single();
     if(error){
-      if(error.code==='23505')throw mkErr(409,'Ya dejaste una reseña de esta compra.');
+      if(error.code==='23505'){if(/one_per_user/.test(error.message||''))throw mkErr(409,'Ya dejaste tu reseña. Solo se permite una por persona.');throw mkErr(409,'Ya dejaste una reseña de esta compra.')}
       if(error.code==='42501'||/row-level security/i.test(error.message||''))throw mkErr(403,'Necesitas una compra con el pago aprobado y haber iniciado sesión con Discord o Google.');
       throw mkErr(500,'No se pudo publicar tu reseña. Inténtalo de nuevo.');
     }

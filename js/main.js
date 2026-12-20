@@ -109,7 +109,12 @@ function reviewCard(r,mode){
 }
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let pos=0,paused=false,rt,last=0,loopOn=false,loopW=0;
+function updateAvg(){
+  const el=$('#avg');if(!el)return;
+  el.textContent=REVIEWS.length?(Math.round(REVIEWS.reduce((a,r)=>a+r.rating,0)/REVIEWS.length*10)/10).toFixed(1):'0'
+}
 function renderReviews(){
+  updateAvg();
   rv.innerHTML='';rl.innerHTML='';pos=0;rv.scrollLeft=0;loopOn=false;loopW=0;
   if(!REVIEWS.length){
     rv.classList.add('none');
@@ -148,7 +153,8 @@ async function findPurchases(){
   const res=await Promise.all(ids.map(x=>call('GET','/'+x.id+'?key='+encodeURIComponent(x.key)).then(r=>({o:r.order,key:x.key})).catch(()=>null)));
   const paid=res.filter(x=>x&&(x.o.status==='in_progress'||x.o.status==='delivered'));
   const has=await Promise.all(paid.map(x=>window.DZ.reviews('GET','/'+x.o.id+'/has').then(r=>r.has).catch(()=>false)));
-  return{paid:paid.length,open:paid.filter((x,i)=>!has[i])}
+  const mine=await window.DZ.reviews('GET','/mine').then(r=>r.has).catch(()=>false);
+  return{paid:paid.length,open:paid.filter((x,i)=>!has[i]),mine}
 }
 function loginBox(box){
   const{ic,ICO}=window.DZUI;
@@ -175,6 +181,9 @@ async function renderReviewForm(){
     if(!getAuth())return
   }
   const P=RV.purch;
+  if(P.mine){
+    box.innerHTML=`<div class="rvbox">${who}<div class="okrow">${okc(18)}<div><b>¡Gracias por tu reseña!</b><small>Solo se permite una reseña por persona.</small></div></div></div>`;out();return
+  }
   if(!P.paid){
     box.innerHTML=`<div class="rvbox">${who}<div class="nbox warn">${ic(ICO.info,18)}<div><b>Necesitas al menos una compra</b><span>Cuando tu pago sea aprobado podrás dejar tu reseña aquí.</span></div></div></div>`;out();return
   }

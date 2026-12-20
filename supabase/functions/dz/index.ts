@@ -157,7 +157,7 @@ async function orders(method: string, path: string, b: O, ipHash: string) {
     log(o, "Pedido enviado por " + email);
     for (let i = 0; i < 5; i++) {
       o.id = newId();
-      const { error } = await sb.from("orders").insert({ id: o.id, key_hash: keyHash, ...toRow(o) });
+      const { error } = await sb.from("orders").insert({ id: o.id, key_hash: keyHash, type: o.type, ...toRow(o) });
       if (!error) { await addEvent("order", ipHash); return { key, order: publicView(o) }; }
       if (error.code !== "23505") throw error;
     }
