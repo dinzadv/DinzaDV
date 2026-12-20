@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>DinzaDV</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🛡️%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="banner">
+    <button class="circ more" id="moreBtn" aria-label="Más"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></button>
+  </div>
+
+  <div class="head">
+    <div class="row">
+      <div class="avatar" role="img" aria-label="Foto de perfil de DinzaDV"></div>
+      <div class="tags">
+        <span class="tag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M4.500 7.500h15M4.500 16.500h15"/></svg>Web</span>
+        <span class="tag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.500 5H10V4a2 2 0 0 1 4 0v1h3.500A1.500 1.500 0 0 1 19 6.500V10h-1a2 2 0 0 0 0 4h1v3.500a1.500 1.500 0 0 1-1.500 1.500H14v-1a2 2 0 0 0-4 0v1H6.500A1.500 1.500 0 0 1 5 17.500V14h1a2 2 0 0 0 0-4H5V6.500A1.500 1.500 0 0 1 6.500 5z"/></svg>Add-On</span>
+        <span class="tag"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h10a4.500 4.500 0 0 1 4.400 5.400l-.6 3a2.500 2.500 0 0 1-4.300 1.200L14.800 15.500H9.200L7.500 17.600a2.500 2.500 0 0 1-4.300-1.200l-.6-3A4.500 4.500 0 0 1 7 8z"/><path d="M8 10.500v3M6.500 12h3"/><circle cx="15.500" cy="11.500" r=".6"/><circle cx="17.500" cy="13.500" r=".6"/></svg>Juegos</span>
+      </div>
+    </div>
+
+    <h1>DinzaDV
+      <svg class="badge" viewBox="0 0 24 24" role="img" aria-label="Cuenta verificada">
+        <g fill="#34c759">
+          <circle cx="12" cy="12" r="7.5"/>
+          <circle cx="12" cy="5.200" r="3.600"/><circle cx="12" cy="18.800" r="3.600"/>
+          <circle cx="5.200" cy="12" r="3.600"/><circle cx="18.800" cy="12" r="3.600"/>
+          <circle cx="7.200" cy="7.200" r="3.600"/><circle cx="16.800" cy="7.200" r="3.600"/>
+          <circle cx="7.200" cy="16.800" r="3.600"/><circle cx="16.800" cy="16.800" r="3.600"/>
+        </g>
+        <g fill="none" stroke="#fff" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8.600 9.300L5.800 12l2.800 2.700"/><path d="M13 8.200l-2 7.600"/><path d="M15.400 9.300l2.800 2.700-2.800 2.700"/>
+        </g>
+      </svg>
+    </h1>
+    <p class="desc">Hola <svg class="wave" width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-label="mano saludando"><g transform="rotate(-18 16 17)"><path d="M9.500 14.500V12c0-1.300 1-2 2-1.700.2-1.800 1.300-2.800 2.700-2.800 1.200 0 2 .8 2.300 1.800 1.300-.6 2.800.2 2.800 1.800v2.400c1.200-.8 3.200-.4 3.200 1.400 0 4.500-2.600 9.600-7.800 9.600-4.200 0-6.600-3-6.600-6.500 0-1.500.5-2.600 1.400-3.500z"/><path d="M12 12.500v4M15.500 10.500v4.500M19 12v3"/></g><path d="M24 4.500c1.800.8 3 2.300 3.500 4.200M6 24c.6 2 1.800 3.400 3.600 4.300"/></svg>, soy DinzaDV un desarrollador web como desarrollador de Add-Ons de Minecraft Bedrock que puedes contar para crear tus futuros proyectos.</p>
+
+    <div class="chips">
+      <div class="chip"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-width="3.200" stroke-linejoin="round"><path d="M8 5.500l11 6.500-11 6.500z"/></svg><span><b id="vis">1</b> Visitantes</span></div>
+      <button class="chip yrs" id="yrs" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.500 3.500l-.7 4.800L9.500 18.600 5.400 14.500 15.700 4.200z"/><path d="M3.800 13.200l7.200 7.200M6.500 17.500l-3 3"/><circle cx="3" cy="21" r="1.100"/></svg>8 Años</button>
+      <div class="chip"><svg width="20" height="20" viewBox="0 0 24 24" fill="#f5a623" stroke="#f5a623" stroke-width="2.6" stroke-linejoin="round"><path d="M12.00 4.40L14.47 9.20L19.80 10.07L15.99 13.90L16.82 19.23L12.00 16.80L7.18 19.23L8.01 13.90L4.20 10.07L9.53 9.20z"/></svg>4.3</div>
+      <div class="pop" id="pop" role="tooltip"><span class="pi"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.500 3.500l-.7 4.800L9.500 18.600 5.400 14.500 15.700 4.200z"/><path d="M3.800 13.200l7.200 7.200M6.500 17.500l-3 3"/><circle cx="3" cy="21" r="1.100"/></svg></span><span><b>Experiencia</b><br>Tiene 8 Años desarrollando contenido Web</span></div>
+    </div>
+    <div class="socials">
+      <a class="soc" style="--c:#5865F2" href="https://discord.gg/YQq6ugHrd4" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>
+      <a class="soc" style="--c:#000" href="https://www.tiktok.com/@mcforgemx?_r=1&amp;_t=ZS-9CMqV8RrxI4" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+      <a class="soc" style="--c:#29abe0" href="https://ko-fi.com/dinzadv" target="_blank" rel="noopener" aria-label="Ko-fi" title="Ko-fi"><svg width="32" height="32" viewBox="0 0 24 24"><path fill="#fff" d="M3 7h14v8a4.800 4.800 0 0 1-4.800 4.800H7.800A4.800 4.800 0 0 1 3 15z"/><path fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" d="M17 9.500h1.400a2.800 2.800 0 0 1 0 5.600H17"/><path fill="#ff5e5b" d="M10 17.400s-4-2.300-4-5.100a2.100 2.100 0 0 1 4-1 2.100 2.100 0 0 1 4 1c0 2.800-4 5.100-4 5.100z"/></svg></a>
+    </div>
+  </div>
+
+  <section>
+    <p class="label"><span class="lt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><circle cx="9" cy="10" r="1.800"/><path d="M4 17l5-4.500 3.500 3 3-2.500L20 16"/></svg>Galería</span></p>
+    <div class="gallery" id="gallery"></div>
+  </section>
+
+  <section>
+    <p class="label"><span class="lt"><svg width="20" height="20" viewBox="0 0 24 24" fill="#f5a623" stroke="#f5a623" stroke-width="3" stroke-linejoin="round"><path d="M12.00 4.40L14.47 9.20L19.80 10.07L15.99 13.90L16.82 19.23L12.00 16.80L7.18 19.23L8.01 13.90L4.20 10.07L9.53 9.20z"/></svg>Reseñas</span> <button id="seeAll">Ver Todas <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></p>
+    <div id="reviews"></div>
+  </section>
+  <section>
+    <p class="label"><span class="lt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.500h6l-1.500 3h-3zM10.500 6.500C6 9 4.500 12.500 4.500 15.500c0 3 2.500 5 7.500 5s7.500-2 7.500-5c0-3-1.500-6.500-6-9"/><path d="M13.700 12.600c-.3-.8-1.100-1.100-1.700-1.100-.9 0-1.700.5-1.700 1.300 0 1.900 3.600.9 3.600 2.900 0 .9-.9 1.400-1.900 1.400-.8 0-1.600-.4-1.900-1.200M12 10v1.500M12 16.700v1.500"/></svg>Comisiones</span></p>
+    <div class="coms">
+      <article class="com">
+        <div class="ctop"><img class="cimg" src="images/comisiones/add-ons.png" alt="Comisión de Add-Ons"><div class="ctx"><h4>Comisión de Add-Ons</h4><p>Add-Ons para Minecraft Bedrock: ítems, entidades, scripts y animaciones a tu medida.</p></div></div>
+        <a class="buy" data-buy="addons" href="mailto:dinzadv@gmail.com?subject=Comisi%C3%B3n%20de%20Add-Ons"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 11.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19.500z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg>Comprar</a>
+      </article>
+      <article class="com">
+        <div class="ctop"><img class="cimg" src="images/comisiones/web.png" alt="Comisión de Web"><div class="ctx"><h4>Comisión de Web</h4><p>Páginas web modernas y responsivas hechas con HTML, CSS y JavaScript.</p></div></div>
+        <a class="buy" data-buy="web" href="mailto:dinzadv@gmail.com?subject=Comisi%C3%B3n%20de%20Web"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 11.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19.500z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg>Comprar</a>
+      </article>
+      <article class="com">
+        <div class="ctop"><img class="cimg" src="images/comisiones/modelo-3d.png" alt="Comisión de Modelo 3D"><div class="ctx"><h4>Comisión de Modelo 3D</h4><p>Modelos 3D y texturas listos para usar en tus proyectos de Minecraft.</p></div></div>
+        <a class="buy" data-buy="modelo3d" href="mailto:dinzadv@gmail.com?subject=Comisi%C3%B3n%20de%20Modelo%203D"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 11.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19.500z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg>Comprar</a>
+      </article>
+    </div>
+  </section>
+  <section>
+    <p class="label"><span class="lt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="7" rx="2"/><path d="M8 6.500h8"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M3 16.500h8"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M13 16.500h8"/></svg>Características</span></p>
+    <div class="feats">
+      <div class="feat"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 3L5.5 13.4h5.6L10.2 21l8.3-10.6h-5.6z"/></svg></span><div class="ft"><h4>Eficiencia</h4><p>Código limpio, rápido y ligero.</p></div></div>
+      <div class="feat"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.2 2"/></svg></span><div class="ft"><h4>Tiempo</h4><p>Entregas puntuales y acordadas.</p></div></div>
+      <div class="feat"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 11.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19.500z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/><path d="M9.500 14.300l1.800 1.800 3.300-3.400"/></svg></span><div class="ft"><h4>Compras Seguras</h4><p>Trato y pago claros en cada pedido.</p></div></div>
+      <div class="feat"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.600v5.400c0 4.600-3 8-7 10-4-2-7-5.400-7-10V5.600z"/><rect x="9.200" y="11" width="5.600" height="4.400" rx="1.200"/><path d="M10.300 11V9.900a1.700 1.700 0 0 1 3.400 0V11"/></svg></span><div class="ft"><h4>Seguridad</h4><p>Tus proyectos y datos protegidos.</p></div></div>
+      <div class="feat"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.850 8.620a4 4 0 0 1 4.780-4.770 4 4 0 0 1 6.740 0 4 4 0 0 1 4.780 4.780 4 4 0 0 1 0 6.740 4 4 0 0 1-4.770 4.780 4 4 0 0 1-6.750 0 4 4 0 0 1-4.780-4.770 4 4 0 0 1 0-6.760z"/><path d="M9 12l2 2 4-4"/></svg></span><div class="ft"><h4>Confiable</h4><p>Perfil verificado y reseñas reales.</p></div></div>
+      <div class="feat"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.500h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-4.500 3.500V16.500H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><path d="M8.500 11h.01M12 11h.01M15.500 11h.01"/></svg></span><div class="ft"><h4>Comunicación</h4><p>Respuesta directa y seguimiento.</p></div></div>
+      <div class="feat"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h7.500M17.500 8H20M4 16h2.500M12.500 16H20"/><circle cx="14.500" cy="8" r="2.500"/><circle cx="9.500" cy="16" r="2.500"/></svg></span><div class="ft"><h4>Personalizable</h4><p>Cada trabajo a tu medida.</p></div></div>
+      <div class="feat"><span class="fi"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 3.500l1.900 5.600 5.600 1.900-5.600 1.900L11 18.500l-1.900-5.600L3.500 11l5.600-1.900z"/><path d="M18.500 15.500v4M16.500 17.500h4"/></svg></span><div class="ft"><h4>Calidad</h4><p>Detalles cuidados de principio a fin.</p></div></div>
+    </div>
+  </section>
+  <section>
+    <p class="label"><span class="lt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.500 7L3.500 12l5 5M15.500 7l5 5-5 5M13.500 5l-3 14"/></svg>Lenguajes</span></p>
+    <div class="lmq" id="lmq"><div class="ltrack" id="ltrack"></div></div>
+  </section>
+  <footer class="foot">
+    <div class="fl"><button data-open="terms">Términos y condiciones</button><i></i><button data-open="cookies">Cookies</button></div>
+    <p>© <span id="yr">2026</span> DinzaDV. Todos los derechos reservados.</p>
+  </footer>
+</div>
+<div class="ov" id="ov"><div class="sheet" role="dialog" aria-modal="true">
+  <div class="grab"></div>
+  <div class="view" data-v="main">
+    <h3>Opciones</h3>
+    <button class="orow" data-go="share"><span class="ri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.500"/><circle cx="18" cy="6" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M8.200 10.800l7.600-3.600M8.200 13.200l7.600 3.600"/></svg></span><span class="rt"><b>Compartir</b><small>Envía este perfil</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8d8d8d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="orow" data-go="contact"><span class="ri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="M4.500 7.500l7.500 6 7.500-6"/></svg></span><span class="rt"><b>Contactar</b><small>dinzadv@gmail.com</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8d8d8d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button class="orow" data-go="invoices"><span class="ri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9.500 8.500h5M9.500 12h5"/></svg></span><span class="rt"><b>Facturas</b><small>Tus proyectos terminados</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8d8d8d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    <a class="orow" href="https://ko-fi.com/dinzadv" target="_blank" rel="noopener"><span class="ri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.500h12v5a4.500 4.500 0 0 1-4.500 4.500h-3A4.500 4.500 0 0 1 4 13.500z"/><path d="M16 10h1.500a2.300 2.300 0 0 1 0 4.600H16"/><path d="M10 15.200s-2-1.200-2-2.600a1.100 1.100 0 0 1 2-.6 1.100 1.100 0 0 1 2 .6c0 1.400-2 2.600-2 2.600z"/></svg></span><span class="rt"><b>Donar</b><small>Apóyame en Ko-fi</small></span><svg class="ch" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8d8d8d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></a>
+  </div>
+  <div class="view" data-v="share" hidden>
+    <div class="vh"><button class="bk" data-go="main" aria-label="Volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Compartir</h3></div>
+    <div class="nets" id="nets"></div>
+    <div class="copy"><input id="shareUrl" readonly aria-label="Enlace"><button id="copyUrl">Copiar</button></div>
+  </div>
+  <div class="view" data-v="contact" hidden>
+    <div class="vh"><button class="bk" data-go="main" aria-label="Volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Contactar</h3></div>
+    <div class="mailcard"><span class="ri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5.500" width="17" height="13" rx="3"/><path d="M4.500 7.500l7.500 6 7.500-6"/></svg></span><span class="rt"><b>dinzadv@gmail.com</b><small>Respondo por correo</small></span><button id="copyMail">Copiar</button></div>
+    <a class="send" href="mailto:dinzadv@gmail.com?subject=Comisi%C3%B3n">Enviar correo</a>
+  </div>
+  <div class="view" data-v="invoices" hidden>
+    <div class="vh"><button class="bk" data-go="main" aria-label="Volver"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h3>Facturas</h3></div>
+    <div class="invl" id="invList"></div>
+  </div>
+  <div class="view" data-v="reviews" hidden>
+    <div class="vh"><button class="bk" id="rvClose" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>Reseñas</h3></div>
+    <div id="rvForm"></div>
+    <div class="rlist" id="rlist"></div>
+  </div>
+  <div class="view" data-v="terms" hidden>
+    <div class="vh"><button class="bk" id="tClose" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>Términos y condiciones</h3></div>
+    <div class="doc">
+      <p class="upd">Última actualización: 20 de diciembre de 2026</p>
+      <h4>1. Quién ofrece este sitio</h4><p>Este sitio es el perfil y portafolio de DinzaDV (“el Desarrollador”), que ofrece servicios de desarrollo de Add-Ons para Minecraft Bedrock, páginas web y modelos 3D. Al usar el sitio o enviar un pedido aceptas estos términos. Si no estás de acuerdo, deja de usarlo.</p>
+      <h4>2. Uso permitido</h4><p>Debes ser mayor de edad o contar con permiso de tu madre, padre o tutor. No uses el sitio para actividades ilegales, para dañarlo o para abusar del sistema de pedidos, cupones o negociación.</p>
+      <h4>3. Pedidos y precio</h4><p>Al enviar un pedido, el Desarrollador lo revisa y, si lo aprueba, le asigna un precio según lo que pediste. Ese precio es el que ves en la pantalla de confirmación: puede ajustarse mientras no hayas enviado tu comprobante, y siempre verás el cambio reflejado antes de pagar. Enviar un pedido no obliga a ninguna de las partes hasta que el pago se confirme.</p>
+      <h4>4. Cupones y negociación</h4><p>Los cupones pueden tener vigencia limitada o ser permanentes, se usan uno por pedido, no se combinan con un precio negociado y pueden cambiarse o retirarse. Las ofertas de precio se evalúan sin garantía de aceptación. Si aceptas un precio negociado o una contraoferta, ese es el precio que pagas.</p>
+      <h4>5. Pagos externos</h4><p>Todos los pagos se hacen fuera de este sitio, por transferencia o depósito a una cuenta de Nu México. Esta web no procesa pagos, no recibe dinero y no pide ni guarda números de tarjeta, contraseñas ni claves bancarias. Solo muestra los datos para que tú hagas la operación en tu banco, tu app o un comercio. Revisa CLABE, monto y concepto antes de pagar: una transferencia hecha a datos mal capturados puede no ser reversible. Las comisiones de tu banco o del comercio corren por tu cuenta. El Desarrollador nunca te pedirá tus claves.</p>
+      <h4>6. Comprobante y verificación del pago</h4><p>Después de pagar, sube tu comprobante. El Desarrollador verifica manualmente que el pago llegó por el monto y concepto correctos y puede responder de tres formas: <b>Aprobar</b> (el pago llegó: se emite tu factura y empieza el desarrollo), <b>Reenviar</b> (no se pudo verificar tu comprobante o factura de pago: debes volver a subirlo, más claro o completo) o <b>Rechazado</b> (el pago nunca llegó: debes realizar el pago nuevamente o contactar con Soporte). Mientras no se apruebe el pago, el trabajo no inicia. Conserva tu comprobante original.</p>
+      <h4>7. Entrega y garantía de 10 días</h4><p>Al terminar recibes un enlace de descarga y una factura. Desde la fecha de entrega tienes 10 días para reportar errores de funcionamiento respecto a lo acordado, y se corrigen sin costo. La garantía no cubre cambios o ampliaciones fuera de lo acordado, daños por modificaciones hechas por ti o por terceros, mal uso, ni fallos causados por actualizaciones de Minecraft, navegadores u otros servicios de terceros posteriores a la entrega.</p><h4>8. Proyecto en curso, pospuesto y cancelado</h4><p>Cuando tu pago se aprueba, tu proyecto queda <b>en curso</b>. Si el trabajo va a tardar más de lo habitual, el Desarrollador puede marcarlo como <b>pospuesto</b>: verás un aviso amarillo y el proyecto sigue adelante sin que debas hacer nada. Si el Desarrollador cancela la comisión estando en curso, verás una X y el aviso de que la comisión fue cancelada, y se te devolverá el dinero que pagaste. Para coordinar la devolución, escribe a Soporte con el código de tu pedido.</p>
+      <h4>9. Cancelaciones y reembolsos</h4><p>Puedes cancelar un pedido sin costo antes de pagar. Si el Desarrollador cancela tu comisión una vez en curso, se te devuelve el monto que pagaste. Si pagaste y quieres cancelar tú, escribe a Soporte: se revisa según el avance del trabajo y se devuelve la parte proporcional no trabajada. Si el pago es rechazado porque nunca llegó, no hay nada que reembolsar. Un pedido entregado solo se reembolsa si no cumple lo acordado y no pudo corregirse dentro de la garantía. Todo esto es sin perjuicio de los derechos que te otorgue la ley aplicable.</p>
+      <h4>10. Propiedad intelectual</h4><p>Cuando pagas el pedido completo recibes el derecho de usar lo entregado en tu proyecto. El Desarrollador conserva sus herramientas y su código base reutilizable, y puede mostrar el trabajo en su portafolio salvo que pidas lo contrario por escrito antes de la entrega. Declaras tener derecho a usar las imágenes, textos y modelos que aportes. Minecraft es una marca de Mojang y Microsoft, y este sitio no está afiliado a ellas. Los logos de terceros pertenecen a sus dueños.</p>
+      <h4>11. Contenido no permitido</h4><p>No se aceptan pedidos de malware, fraudes, trampas que perjudiquen a otras personas, contenido ilegal, que infrinja derechos de autor o que discrimine o dañe a otros. El Desarrollador puede rechazar o cancelar esos pedidos y devolver lo pagado.</p>
+      <h4>12. Facturas</h4><p>La sección Facturas muestra los pedidos terminados que se guardan en tu propio dispositivo. Son comprobantes informativos del servicio y no sustituyen un comprobante fiscal (CFDI). Si necesitas uno, solicítalo por correo.</p>
+      <h4>13. Responsabilidad</h4><p>El sitio se ofrece tal cual y no se garantiza que esté siempre disponible. La responsabilidad total del Desarrollador se limita al monto pagado por el pedido, salvo lo que la ley no permita limitar. No es responsable de bancos, comercios, enlaces externos ni de pérdidas por datos de pago mal capturados por el usuario.</p>
+      <h4>14. Cambios, ley aplicable y contacto</h4><p>Estos términos pueden actualizarse y aplica la versión vigente al enviar tu pedido. Se rigen por las leyes de México. Para dudas, aclaraciones o garantías escribe a dinzadv@gmail.com.</p>
+
+    </div>
+  </div>
+  <div class="view" data-v="cookies" hidden>
+    <div class="vh"><button class="bk" id="cClose" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button><h3>Política de cookies</h3></div>
+    <div class="doc">
+      <p class="upd">Última actualización: 20 de diciembre de 2026</p>
+      <h4>¿Qué son las cookies?</h4><p>Son pequeños datos que tu navegador guarda para recordar información de una web. Esta página también usa el almacenamiento local del navegador, que funciona de forma parecida.</p>
+      <h4>¿Qué guardamos?</h4><p>Tu decisión sobre las cookies, un identificador anónimo para contar los visitantes y, en tu propio dispositivo, las facturas de tus pedidos terminados. No vendemos tus datos ni mostramos anuncios.</p>
+      <h4>Tus pedidos</h4><p>El título y los detalles que escribes en un pedido se usan mientras haces el proceso y para generar tu factura. Esa factura se guarda solo en tu dispositivo y no se envía a un servidor de esta web. Si borras los datos del sitio en tu navegador, tus facturas se eliminan.</p>
+      <h4>Pagos</h4><p>Los pagos se hacen externamente, por transferencia o depósito, en tu banco, tu app o un comercio. Esta web solo te proporciona los datos para transferir. No pide, procesa ni guarda datos bancarios ni de tarjetas, y no usa cookies de pago.</p>
+      <h4>Enlaces externos</h4><p>Discord, TikTok, Ko-fi, las redes para compartir y los servicios que cargan los logos de lenguajes tienen sus propias cookies y políticas, que no controlamos.</p>
+      <h4>Tu elección</h4><p>Puedes cambiar tu decisión cuando quieras. Si rechazas las cookies, no podrás seguir usando la web.</p>
+      <button class="send ghost" id="ckChange">Cambiar mi elección</button>
+    </div>
+  </div>
+</div></div>
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ckT"><div class="ckc">
+  <span class="ckI"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9 4 4 0 0 1-4-4 4 4 0 0 1-5-5z"/><circle cx="8.500" cy="11" r=".9" fill="#fff"/><circle cx="12.500" cy="15.500" r=".9" fill="#fff"/><circle cx="8.500" cy="15.500" r=".9" fill="#fff"/><circle cx="14.500" cy="11.500" r=".9" fill="#fff"/></svg></span>
+  <h3 id="ckT">¿Aceptas las Cookies?</h3>
+  <p>Esta web usa cookies y almacenamiento local para recordar tus preferencias, contar visitantes y guardar tus facturas en tu dispositivo. Si las rechazas, saldrás de la web. <button class="lnk" data-open="cookies">Leer más</button></p>
+  <div class="ckb"><button class="no" id="ckNo">Rechazar</button><button class="yes" id="ckYes">Aceptar</button></div>
+</div></div>
+<div class="bye" id="bye"><div class="byec">
+  <span class="ckI"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M15 8l4 4-4 4M19 12H9"/></svg></span>
+  <h3>Has salido de la web</h3>
+  <p>Rechazaste las cookies, así que no puedes seguir aquí. Si cambias de opinión, puedes volver a decidir.</p>
+  <button class="yes" id="byeBack">Volver a decidir</button>
+</div></div>
+<div class="bov" id="bov"><div class="bsheet" role="dialog" aria-modal="true" aria-labelledby="bT">
+  <div class="bh"><div class="bht"><span class="bti"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 11.500a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 19.500z"/><path d="M9 8V6.500a3 3 0 0 1 6 0V8"/></svg></span><div><h3 id="bT">Nuevo pedido</h3><small id="bSub"></small></div></div><button class="bk" id="bClose" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ol class="steps" id="steps"><li data-s="1"><span class="sn"></span><b>Mandar</b></li><li data-s="2"><span class="sn"></span><b>Confirmación</b></li><li data-s="3"><span class="sn"></span><b>Entrega</b></li></ol>
+  <div class="bbody" id="bBody"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<div class="ltip" id="ltip" role="tooltip"></div>
+<div class="lb" id="lb"><img id="lbImg" alt="Vista ampliada"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" crossorigin="anonymous"></script>
+<script src="js/store.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

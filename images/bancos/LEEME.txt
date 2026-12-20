@@ -1,0 +1,5 @@
+Logos de bancos (los usa la sección "Dónde puedes pagar").
+Nombre de archivo = slug del banco, en .svg o .png:
+bbva, santander, banorte, banamex, hsbc, scotiabank, mercadopago, spin, bienestar, nu
+Si falta un archivo, la web muestra la letra de color de siempre.
+Origen de los incluidos: Tgentil/Bancos-em-SVG (Santander, Mercado Pago, Nu) y simple-icons (HSBC).
