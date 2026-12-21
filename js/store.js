@@ -47,8 +47,16 @@ try{
   }
 }catch(e){sb=null}
 
+/* Inicio de sesión de Google SIN pasar por la URL de Supabase:
+   si pegas aquí tu ID de cliente de Google (es público, no es el secreto), Google muestra
+   «para continuar en dinzadv.ryzn.pro» en vez de la dirección de Supabase.
+   Si lo dejas vacío, se usa el método normal (redirección). */
+const GOOGLE_CLIENT_ID='';
+let gisLoad=null;
+const loadGis=()=>gisLoad||(gisLoad=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>window.google&&window.google.accounts?ok(window.google):no(new Error('gis'));s.onerror=()=>{gisLoad=null;no(new Error('gis'))};document.head.appendChild(s)}));
+const toHex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('');
 const PROVIDERS=['google','discord'];
-const okAvatar=u=>typeof u==='string'&&u.length<=300&&/^https:\/\/(cdn\.discordapp\.com|lh3\.googleusercontent\.com)\/[A-Za-z0-9_.\/=?&%-]+$/.test(u);
+const okAvatar=u=>typeof u==='string'&&u.length<=300&&/^https:\/\/(cdn\.discordapp\.com|lh[3-6]\.googleusercontent\.com)\/[A-Za-z0-9_.\/=?&%-]+$/.test(u);
 function profileOf(session){
   const u=session&&session.user;if(!u)return null;
   const provider=u.app_metadata&&u.app_metadata.provider;
@@ -76,6 +84,18 @@ const auth={
     const redirectTo=location.origin+location.pathname;
     const{error}=await sb.auth.signInWithOAuth({provider,options:{redirectTo}});
     if(error)throw mkErr(400,'No se pudo iniciar sesión con '+(provider==='google'?'Google':'Discord')+'.');
+  },
+  googleDirect:()=>!!GOOGLE_CLIENT_ID&&!!sb,
+  async renderGoogleButton(el,onError){
+    const g=await loadGis();
+    const raw=toHex(crypto.getRandomValues(new Uint8Array(16)));
+    const hashed=toHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));
+    g.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,nonce:hashed,ux_mode:'popup',auto_select:false,cancel_on_tap_outside:true,
+      callback:async r=>{
+        try{const{error}=await sb.auth.signInWithIdToken({provider:'google',token:r.credential,nonce:raw});if(error)throw error}
+        catch(e){onError&&onError('No se pudo iniciar sesión con Google. Inténtalo de nuevo.')}
+      }});
+    g.accounts.id.renderButton(el,{type:'standard',theme:'filled_black',size:'large',text:'continue_with',shape:'pill',logo_alignment:'center',locale:'es',width:Math.max(200,Math.min(400,el.clientWidth||300))});
   },
   async signOut(){if(sb){try{await sb.auth.signOut()}catch(e){}}current=null;listeners.forEach(f=>f(null))}
 };

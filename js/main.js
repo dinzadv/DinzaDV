@@ -162,7 +162,8 @@ function loginBox(box){
   box.innerHTML=`<div class="rvbox"><h5>${star(true,20)}Deja tu reseña</h5>
    <p class="rvn">Cuéntanos cómo te fue. Para reseñar necesitas haber hecho al menos una compra e iniciar sesión con Discord o Google.</p>
    <p class="herr" id="rvErr">${rEsc(RV.err)}</p>
-   <div class="duo oauths"><button class="oauth discord" data-p="discord">${PROV.discord.icon}Continuar con Discord</button><button class="oauth google" data-p="google">${PROV.google.icon}Continuar con Google</button></div></div>`;
+   <div class="duo oauths"><button class="oauth discord" data-p="discord">${PROV.discord.icon}Continuar con Discord</button>${window.DZ.auth.googleDirect()?'<div class="gbtn" id="gBtn"></div>':`<button class="oauth google" data-p="google">${PROV.google.icon}Continuar con Google</button>`}</div></div>`;
+  if(window.DZ.auth.googleDirect()){const gb=box.querySelector('#gBtn');window.DZ.auth.renderGoogleButton(gb,m=>{RV.err=m;const r=$('#rvErr');if(r)r.textContent=m}).catch(()=>{gb.innerHTML='<button class="oauth google" data-p="google" style="width:100%">'+PROV.google.icon+'Continuar con Google</button>';gb.querySelector('button').onclick=()=>window.DZ.auth.signIn('google').catch(e=>{RV.err=e.message})})}
   box.querySelectorAll('.oauth').forEach(b=>b.onclick=async()=>{
     box.querySelectorAll('.oauth').forEach(x=>x.disabled=true);
     try{try{sessionStorage.setItem('dz_reopen_rv','1')}catch(e){}await window.DZ.auth.signIn(b.dataset.p)}
@@ -250,27 +251,27 @@ $('#ckNo').onclick=()=>{try{localStorage.setItem(CK,'no')}catch(e){}ckEl.classLi
 $('#byeBack').onclick=()=>{forget();askCookies()};
 $('#ckChange').onclick=()=>{forget();closeSheet();askCookies()};
 if(ckv==='yes')startCounter();else if(ckv==='no'){document.body.classList.add('out');bye.classList.add('show')}else askCookies();
-const ICON_BASE='https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/';
+const ICON_BASE='images/langs/';
 const ls=p=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const LEVELS=[
  [80,'alto','Alto',ls('<path d="M20.500 3.500l-.7 4.800L9.500 18.600 5.400 14.500 15.700 4.200z"/><path d="M3.800 13.200l7.200 7.200M6.500 17.500l-3 3"/>')],
  [55,'medio','Medio',ls('<path d="M2.500 9.500L12 5l9.500 4.500L12 14z"/><path d="M6.500 11.800V16c0 1.400 2.500 2.800 5.500 2.800s5.500-1.400 5.500-2.800v-4.200M21.500 9.500V15"/>')],
  [0,'bajo','Bajo',ls('<path d="M12 21v-8"/><path d="M12 13c0-3.500-2.500-5.500-6.500-5.500 0 3.700 2.500 5.500 6.500 5.500z"/><path d="M12 11c0-3 2-5 5.500-5 0 3.200-2 5-5.500 5z"/><path d="M8 21h8"/>')]];
 const LANGS=[
- ['HTML5',100,'html5/html5-original.svg'],
- ['CSS3',100,'css3/css3-original.svg'],
- ['JavaScript',100,'javascript/javascript-original.svg'],
- ['PHP',100,'php/php-original.svg'],
- ['Node.js',90,'nodejs/nodejs-original.svg'],
- ['Rust',100,'rust/rust-original.svg|rust/rust-plain.svg',1],
- ['React',100,'react/react-original.svg'],
- ['JSON',100,'json/json-plain.svg|json/json-original.svg',1],
- ['TypeScript',100,'typescript/typescript-original.svg'],
- ['Java',60,'java/java-original.svg'],
- ['C#',50,'csharp/csharp-original.svg'],
- ['MySQL',100,'mysql/mysql-original.svg'],
- ['SQLite',100,'sqlite/sqlite-original.svg'],
- ['Git',100,'git/git-original.svg']];
+ ['HTML5',100,'html5.svg'],
+ ['CSS3',100,'css3.svg'],
+ ['JavaScript',100,'javascript.svg'],
+ ['PHP',100,'php.svg'],
+ ['Node.js',90,'nodejs.svg'],
+ ['Rust',100,'rust.svg',1],
+ ['React',100,'react.svg'],
+ ['JSON',100,'json.svg',1],
+ ['TypeScript',100,'typescript.svg'],
+ ['Java',60,'java.svg'],
+ ['C#',50,'csharp.svg'],
+ ['MySQL',100,'mysql.svg'],
+ ['SQLite',100,'sqlite.svg'],
+ ['Git',100,'git.svg']];
 const INLINE={
  html5:'<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path d="M12 6h104l-9.500 96L64 120l-42.500-18z" fill="#e44d26"/><path d="M64 111V15h45l-8 87z" fill="#f16529"/><path d="M92 34H36l2.500 24h50l-2.500 28-22 6-22-6-1.600-17" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg>',
  css3:'<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg"><path d="M12 6h104l-9.500 96L64 120l-42.500-18z" fill="#1572b6"/><path d="M64 111V15h45l-8 87z" fill="#33a9dc"/><path d="M90 34H38M40 58h44l-2 26-18 6-18-6-1-8" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg>',
@@ -291,9 +292,9 @@ const lmq=$('#lmq'),ltrack=$('#ltrack'),ltip=$('#ltip');
 let tipOn=null;
 function langIcon(l){
   const srcs=l[2].split('|'),wrap=document.createElement('span');wrap.className='li';
-  const im=new Image();im.alt='';im.width=44;im.height=44;im.decoding='async';im.draggable=false;if(l[3])im.className='inv';
+  const im=new Image();im.alt='';im.width=44;im.height=44;im.decoding='async';im.draggable=false;if(l[3])im.className='lw';
   let k=0;
-  im.onerror=()=>{k++;if(k<srcs.length){im.src=ICON_BASE+srcs[k]}else{im.remove();wrap.innerHTML=INLINE[srcs[0].split('/')[0]]||''}};
+  im.onerror=()=>{k++;if(k<srcs.length){im.src=ICON_BASE+srcs[k]}else{im.remove();wrap.innerHTML=INLINE[srcs[0].split('.')[0]]||''}};
   im.src=ICON_BASE+srcs[0];wrap.appendChild(im);return wrap}
 function hideTip(){ltip.classList.remove('show');lmq.classList.remove('hold');tipOn=null}
 function showTip(b,l){

@@ -181,7 +181,7 @@ body.out .app,body.out .toast{display:none}
 .lang:hover,.lang:focus-visible{transform:translateY(-3px);border-color:#444;background:#2e2e2e;outline:0}
 .li{width:44px;height:44px;display:grid;place-items:center}
 .li img{width:44px;height:44px;object-fit:contain;pointer-events:none}
-.li img.inv{filter:invert(1)}
+.li img.lw{filter:invert(1)}
 .li svg{width:100%;height:100%;display:block}
 .li .fb{font-size:15px;font-weight:800;color:#ddd;letter-spacing:.5px}
 .ltip{position:fixed;left:0;top:0;z-index:60;width:228px;background:#2f2f2f;border:1px solid #3d3d3d;border-radius:20px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateY(6px) scale(.97);pointer-events:none;transition:opacity .18s,transform .18s}
@@ -500,6 +500,7 @@ section{padding:0 56px;margin-top:56px}
 .rvwho .blink{margin:0;font-size:12.5px;flex:none}
 .oauth{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 14px;border:0;border-radius:16px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;transition:transform .15s}
 .oauth:active{transform:scale(.97)}
+.gbtn{display:flex;align-items:center;justify-content:center;min-height:48px;color-scheme:light}
 .oauth.discord{background:#5865f2;color:#fff}
 .oauth.google{background:#fff;color:#1f1f1f}
 .rvstars{display:flex;gap:4px;justify-content:center;margin:6px 0 2px}
