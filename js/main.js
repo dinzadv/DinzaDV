@@ -12,7 +12,6 @@ const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'k':String(
 async function startCounter(){
   const el=$('#vis');let vid;
   try{vid=localStorage.getItem('dz_vid');if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('dz_vid',vid)}}catch(e){vid=Math.random().toString(36).slice(2)}
-  // Cuenta en la base de datos a cada navegador una sola vez, con o sin cuenta.
   try{
     const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/count_visit',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({p_vid:vid})});
     if(r.ok)el.textContent=fmt(Number(await r.json()));
@@ -73,9 +72,7 @@ IMGS.forEach((src,i)=>{
   g.appendChild(d)});
 $('#lb').onclick=()=>$('#lb').classList.remove('open');
 
-/* ---------- Reseñas ---------- */
-/* Solo pueden reseñar clientes con al menos una compra (pago aprobado) que hayan iniciado sesión con Discord o Google.
-   Las reseñas se guardan en Supabase con RLS (js/store.js, DZ.reviews). */
+
 const rEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rCut=(t,n)=>t.length>n?t.slice(0,n).trimEnd()+'…':t;
 const star=(on,sz=16)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="${on?'#f5a623':'#4a4a4a'}" stroke="${on?'#f5a623':'#4a4a4a'}" stroke-width="2.6" stroke-linejoin="round"><path d="M12.00 4.40L14.47 9.20L19.80 10.07L15.99 13.90L16.82 19.23L12.00 16.80L7.18 19.23L8.01 13.90L4.20 10.07L9.53 9.20z"/></svg>`;
@@ -86,7 +83,6 @@ const PROV={
  discord:{name:'Discord',icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.200 5.200c1.400-.6 3-.9 4.800-.9s3.400.3 4.800.9c1.700 2.400 2.700 5.600 3 10-1.500 1.100-3.100 1.800-4.700 2.300l-1.100-1.800c.5-.2 1-.4 1.500-.7l-.3-.3c-3 1.400-6.200 1.400-9.200 0l-.3.300c.5.300 1 .5 1.500.7l-1.100 1.800c-1.600-.5-3.200-1.200-4.700-2.300.3-4.400 1.300-7.600 3-10z"/><circle cx="9" cy="12.200" r="1.500" fill="#5865f2"/><circle cx="15" cy="12.200" r="1.500" fill="#5865f2"/></svg>'},
  google:{name:'Google',icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4285f4" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.200H12.400M19.600 8A8.500 8.500 0 1 0 20.400 12.800"/></svg>'}
 };
-/* Sesión real con Google / Discord (Supabase Auth). El perfil sale de DZ.auth (js/store.js). */
 const getAuth=()=>window.DZ&&window.DZ.auth?window.DZ.auth.profile():null;
 const signOutRv=()=>window.DZ.auth.signOut();
 
@@ -121,7 +117,6 @@ function renderReviews(){
   }
   rv.classList.remove('none');
   REVIEWS.forEach(r=>{rv.appendChild(reviewCard(r,'car'));rl.appendChild(reviewCard(r,'all'))});
-  /* el carrusel solo se mueve (y se duplica para el bucle) cuando las tarjetas no caben en la pantalla */
   if(!reduced&&rv.scrollWidth>rv.clientWidth+4){
     loopW=REVIEWS.length*(rv.firstElementChild.offsetWidth+12);
     REVIEWS.forEach(r=>{const el=reviewCard(r,'car');el.setAttribute('aria-hidden','true');rv.appendChild(el)});
@@ -142,7 +137,6 @@ rv.addEventListener('scroll',()=>{if(loopOn&&paused&&rv.scrollLeft>=loopW)rv.scr
 rv.addEventListener('click',e=>{if(e.target.closest('.review'))openReviews()});
 requestAnimationFrame(tick);
 
-/* ---- formulario de reseña (hoja «Reseñas») ---- */
 const RV={pick:null,rating:0,text:'',err:'',busy:false,purch:null};
 async function findPurchases(){
   const{store,call}=window.DZUI;
@@ -336,7 +330,21 @@ const SHOP={
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cut=(s,n)=>s.length>n?s.slice(0,n).trimEnd()+'…':s;
-const money=v=>'$'+Number(v).toLocaleString('es-MX')+' MXN';
+const PAISES={MX:['México','MXN'],CO:['Colombia','COP'],US:['Estados Unidos','USD'],AR:['Argentina','ARS'],BO:['Bolivia','BOB'],BR:['Brasil','BRL'],CA:['Canadá','CAD'],CL:['Chile','CLP'],CR:['Costa Rica','CRC'],CU:['Cuba','CUP'],DO:['Rep. Dominicana','DOP'],EC:['Ecuador','USD'],SV:['El Salvador','USD'],ES:['España','EUR'],GT:['Guatemala','GTQ'],HN:['Honduras','HNL'],NI:['Nicaragua','NIO'],PA:['Panamá','USD'],PY:['Paraguay','PYG'],PE:['Perú','PEN'],PR:['Puerto Rico','USD'],UY:['Uruguay','UYU'],VE:['Venezuela','VES'],GB:['Reino Unido','GBP'],OT:['Otro país (dólares)','USD']};
+function detectarPais(){
+ let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ const zonas=[[/Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana/,'MX'],[/Bogota/,'CO'],[/Argentina|Buenos_Aires/,'AR'],[/La_Paz/,'BO'],[/Sao_Paulo|Bahia$|Fortaleza|Manaus|Recife|Belem/,'BR'],[/Santiago$/,'CL'],[/Costa_Rica/,'CR'],[/Havana/,'CU'],[/Santo_Domingo/,'DO'],[/Guayaquil/,'EC'],[/El_Salvador/,'SV'],[/Madrid|Canary/,'ES'],[/Guatemala/,'GT'],[/Tegucigalpa/,'HN'],[/Managua/,'NI'],[/Panama/,'PA'],[/Asuncion/,'PY'],[/Lima/,'PE'],[/Puerto_Rico/,'PR'],[/Montevideo/,'UY'],[/Caracas/,'VE'],[/London/,'GB'],[/Toronto|Vancouver|Edmonton|Winnipeg|Halifax/,'CA'],[/New_York|Chicago|Denver|Los_Angeles|Phoenix|Detroit|Anchorage|Honolulu/,'US']];
+ const z=zonas.find(x=>x[0].test(tz));if(z)return z[1];
+ const r=(navigator.language||'').split('-')[1];return PAISES[r]?r:'OT';
+}
+let pais,tasas=null;
+try{pais=localStorage.getItem('dz_pais')}catch(e){}
+if(!PAISES[pais])pais=detectarPais();
+const local=v=>{const c=PAISES[pais][1],t=tasas&&tasas[c];if(c==='MXN'||!t)return'';return' (≈ '+c+' '+(Number(v)*t).toLocaleString('es-MX',{maximumFractionDigits:['COP','CLP','PYG','ARS','CRC'].includes(c)?0:2})+')'};
+const money=v=>'$'+Number(v).toLocaleString('es-MX')+' MXN'+local(v);
+const selPais=()=>`<label class="pais">Tu país<select id="selPais">${Object.entries(PAISES).map(([k,x])=>`<option value="${k}"${k===pais?' selected':''}>${x[0]} · ${x[1]}</option>`).join('')}</select></label><p class="hint">La conversión es aproximada; el pago debe llegar en MXN exactos. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>`;
+document.addEventListener('change',e=>{if(e.target.id!=='selPais')return;pais=e.target.value;try{localStorage.setItem('dz_pais',pais)}catch(x){}renderPrice()});
+fetch('https://open.er-api.com/v6/latest/MXN').then(r=>r.json()).then(j=>{if(j.result==='success'){tasas=j.rates;if($('#priceBox'))renderPrice()}}).catch(()=>{});
 const fdate=d=>new Date(d).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
 const ic=(p,s=20,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const CHK=(s=16)=>`<svg class="ckm" width="${s}" height="${s}" viewBox="0 0 24 24"><path class="ckp" pathLength="1" d="M5.500 12.500l4.200 4.200L18.500 8"/></svg>`;
@@ -368,10 +376,8 @@ const ICO={
  code:'<path d="M8.500 7L3.500 12l5 5M15.500 7l5 5-5 5"/>'
 };
 const BANKS=[['BBVA','#004481','B','bbva'],['Santander','#ec0000','S','santander'],['Banorte','#eb0029','N','banorte'],['Banamex','#0b4aa2','C','banamex'],['HSBC','#db0011','H','hsbc'],['Scotiabank','#ec111a','S','scotiabank'],['Mercado Pago','#009ee3','M','mercadopago'],['Spin by OXXO','#e30613','S','spin'],['Banco del Bienestar','#9f2241','B','bienestar']];
-// Logos en images/bancos/<slug>.svg (o .png). Si falta el archivo, se queda la letra de color.
 const bankLogo=(slug)=>`<img src="images/bancos/${slug}.svg" alt="" loading="lazy" onerror="if(!this.dataset.p){this.dataset.p=1;this.src='images/bancos/${slug}.png'}else{this.remove()}">`;
 const STORES=['OXXO','Soriana','Chedraui','Kiosko','Systienda'];
-/* Modo pruebas: los pedidos viven en el localStorage del navegador (js/store.js), sin servidor. */
 const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const XI='<path d="M6 6l12 12M18 6L6 18"/>';
 const bov=$('#bov'),bBody=$('#bBody'),stepsEl=$('#steps'),bSub=$('#bSub');
@@ -421,7 +427,6 @@ function render(){
  bBody.scrollTop=0
 }
 
-/* ---------- Paso 1: Mandar ---------- */
 function viewForm(){
  const t=T();bSub.textContent=t.full;
  if(ui.sending){bBody.innerHTML=statusHTML('spin','Enviando tu pedido…','Un momento, por favor.');return}
@@ -491,7 +496,6 @@ function viewCancelled(){
  $('#newOrd').onclick=()=>{forgetOrder();order=null;draft=newDraft(curType);ui=newUI();render()}
 }
 
-/* ---------- Paso 2: Confirmación ---------- */
 function viewConfirm(){
  const t=T();bSub.textContent=t.full;
  const nu=SHOP.nu,clabe=nu.clabe.replace(/(\d{4})(?=\d)/g,'$1 ');
@@ -568,7 +572,7 @@ function renderPrice(){
  let rows='';
  if(p.negotiated){rows=r('Precio evaluado',money(p.evalPrice),'was')+r(`${ic(ICO.tag,16)}Precio negociado ${tk(14)}`,money(p.total),'ok')}
  else{rows=p.custom?r('Precio asignado',money(p.evalPrice)):r('Precio base',money(p.base));if(!p.custom&&p.extra)rows+=r('Complejidad del pedido','+'+money(p.extra));if(order.coupon)rows+=r(`${ic(ICO.coupon,16)}Cupón ${esc(order.coupon.code)} (−${order.coupon.pct}%) ${tk(14)}`,'−'+money(p.disc),'ok')}
- $('#priceBox').innerHTML=`<h5>${ic(ICO.dollar,20)}Precio evaluado ${tk(18)}</h5>${rows}<div class="ptot"><span>Total a pagar</span><b id="totV">${money(p.total)}</b></div>`;
+ $('#priceBox').innerHTML=`<h5>${ic(ICO.dollar,20)}Precio evaluado ${tk(18)}</h5>${rows}<div class="ptot"><span>Total a pagar</span><b id="totV">${money(p.total)}</b></div>`+selPais();
  const am=$('#nuAmt');if(am)am.textContent=money(p.total);
  const sa=$('#supA');if(sa)sa.href=supportHref(`Precio actual: ${money(p.total)}\n`)
 }
@@ -700,7 +704,6 @@ async function submitProof(){
  }
 }
 
-/* ---------- Paso 3: Entrega ---------- */
 const kv2=(i,k,v,c)=>`<div class="kv ${c||''}"><span>${ic(i,16)}${k}</span><b>${v}</b></div>`;
 function invHTML(v,compact){
  const t=SHOP.types[v.type]||SHOP.types.web,until=new Date(new Date(v.date).getTime()+v.warranty*864e5);
@@ -734,7 +737,6 @@ function viewDelivery(){
  <ul class="tl">${items.map(i=>`<li class="${i[1]<0?'wait':''}">${i[1]>0?okc(14):i[1]===0?`<span class="ph${dl?' warn':''}"><span class="spin" style="width:16px;height:16px;border-width:2.5px"></span></span>`:`<span class="ph">${ic(ICO.clock,15)}</span>`}${i[0]}</li>`).join('')}</ul>`
 }
 
-/* ---------- Facturas ---------- */
 async function renderInvoices(){
  const L=$('#invList'),ids=store.get('dz_ids')||[];
  const empty=()=>{L.innerHTML=`<div class="empty">${ic(ICO.receipt,36)}<b>Aún no tienes facturas</b><p>Cuando termine tu primer proyecto aparecerá aquí con todos sus datos.</p></div>`};
@@ -756,7 +758,6 @@ async function renderInvoices(){
  }).join('')
 }
 
-/* ---------- Sincronización con el servidor ---------- */
 function applyOrder(n){
  const o=order;order=n;
  if(!o||o.id!==n.id||!ui){render();return}
@@ -789,7 +790,6 @@ async function poll(){
  if(order&&!LIVE.includes(order.status))stopPoll()
 }
 
-/* ---------- Abrir y cerrar ---------- */
 async function openBuy(type){
  curType=type;
  bov.classList.add('open');document.body.style.overflow='hidden';
@@ -825,6 +825,5 @@ bov.addEventListener('click',e=>{if(e.target===bov)closeBuy()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&bov.classList.contains('open'))closeBuy()});
 const invBtn=document.querySelector('[data-go="invoices"]');
 if(invBtn)invBtn.addEventListener('click',renderInvoices);
-/* puente para el formulario de reseñas, que vive fuera de esta función */
 window.DZUI={ic,ICO,okc,store,call};
 })();
