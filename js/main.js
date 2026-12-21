@@ -96,10 +96,11 @@ const signOutRv=()=>window.DZ.auth.signOut();
 
 let REVIEWS=[];
 const rv=$('#reviews'),rl=$('#rlist');
+const avaHTML=(name,url)=>`<div class="ava" style="background:${avaOf(name)}">${rEsc([...name][0].toUpperCase())}${url?`<img src="${rEsc(url)}" alt="" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">`:''}</div>`;
 function reviewCard(r,mode){
   const el=document.createElement('div');el.className='review';
   const car=mode==='car',max=car?CAR_MAX:ALL_MAX,long=r.text.length>max,pv=PROV[r.provider];
-  el.innerHTML=`<div class="rev-top"><div class="user"><div class="ava" style="background:${avaOf(r.name)}">${rEsc([...r.name][0].toUpperCase())}</div><span class="uname">${rEsc(r.name)}${pv?`<small>vía ${pv.name}</small>`:''}</span></div><div class="stars">${[1,2,3,4,5].map(k=>star(k<=r.rating)).join('')}</div></div><p>${rEsc(long?rCut(r.text,max):r.text)}</p>`;
+  el.innerHTML=`<div class="rev-top"><div class="user">${avaHTML(r.name,r.avatar)}<span class="uname">${rEsc(r.name)}${pv?`<small>vía ${pv.name}</small>`:''}</span></div><div class="stars">${[1,2,3,4,5].map(k=>star(k<=r.rating)).join('')}</div></div><p>${rEsc(long?rCut(r.text,max):r.text)}</p>`;
   if(!car&&long){
     const b=document.createElement('button');b.className='rmore';b.textContent='Ver más';let open=false;
     b.onclick=()=>{open=!open;el.querySelector('p').textContent=open?r.text:rCut(r.text,max);b.textContent=open?'Ver menos':'Ver más'};
@@ -173,7 +174,7 @@ async function renderReviewForm(){
   const box=$('#rvForm'),a=getAuth();
   if(!box)return;
   if(!a){loginBox(box);return}
-  const who=`<div class="rvwho"><div class="ava" style="background:${avaOf(a.name)}">${rEsc([...a.name][0].toUpperCase())}</div><div><b>${rEsc(a.name)}</b><small>Sesión con ${PROV[a.provider].name}</small></div><button class="blink" id="rvOut">Cerrar sesión</button></div>`;
+  const who=`<div class="rvwho">${avaHTML(a.name,a.avatar)}<div><b>${rEsc(a.name)}</b><small>Sesión con ${PROV[a.provider].name}</small></div><button class="blink" id="rvOut">Cerrar sesión</button></div>`;
   const out=()=>{const o=$('#rvOut');if(o)o.onclick=async()=>{await signOutRv();RV.purch=null;RV.rating=0;RV.text='';RV.err='';renderReviewForm()}};
   if(RV.purch===null){
     box.innerHTML=`<div class="rvbox">${who}<div class="empty" style="padding:18px 0 4px"><span class="spinbig"></span></div></div>`;out();
@@ -720,7 +721,8 @@ function viewDelivery(){
  const dl=order.delay;
  const items=[['Pedido enviado',1],['Pago aprobado',1],[dl?'Desarrollo pospuesto':'Desarrollo en curso',0],['Entrega y factura',-1]];
  bBody.innerHTML=`<div class="stat"><span class="build${dl?' warn':''}">${ic(t.icon,34)}</span><h4>${dl?'Tu proyecto tardará más de lo habitual':'Desarrollando tu proyecto…'}</h4><p>Esta pantalla se completará cuando tu proyecto esté terminado.</p></div>
- ${dl?`<div class="nbox warn">${ic(ICO.clock,18)}<div><b>Proyecto pospuesto</b><span>Tu proyecto va a tardar más de lo habitual. Seguimos trabajando en él y no necesitas hacer nada.</span>${dl.note?`<span>${esc(dl.note)}</span>`:''}</div></div>`:''}
+ ${dl?`<div class="nbox warn">${ic(ICO.clock,18)}<div><b>Proyecto pospuesto${dl.days?` · +${dl.days} ${dl.days===1?'día':'días'}`:''}</b><span>Tu proyecto va a tardar más de lo habitual. Seguimos trabajando en él y no necesitas hacer nada.</span>${dl.note?`<span>${esc(dl.note)}</span>`:''}</div></div>`:''}
+ ${order.due?`<div class="nbox">${ic(ICO.clock,18)}<div><b>Fecha de entrega: ${fdate(order.due)}</b><span>${dl&&dl.days?'Nueva fecha por el retraso.':'Esta es la fecha estimada en la que recibirás tu proyecto.'}</span></div></div>`:''}
  <div class="pbar ind${dl?' warn':''}"><i></i></div><p class="pct">Código del proyecto: <b class="mono">${order.id}</b></p>
  <ul class="tl">${items.map(i=>`<li class="${i[1]<0?'wait':''}">${i[1]>0?okc(14):i[1]===0?`<span class="ph${dl?' warn':''}"><span class="spin" style="width:16px;height:16px;border-width:2.5px"></span></span>`:`<span class="ph">${ic(ICO.clock,15)}</span>`}${i[0]}</li>`).join('')}</ul>`
 }
@@ -760,7 +762,7 @@ function applyOrder(n){
   else if(n.status==='delivered')toast('¡Tu proyecto está listo!');
   render();return
  }
- if(n.status==='in_progress'&&JSON.stringify(o.delay)!==JSON.stringify(n.delay)){toast(n.delay?'Tu proyecto tardará más de lo habitual':'Tu proyecto sigue en desarrollo');render();return}
+ if(n.status==='in_progress'&&(JSON.stringify(o.delay)!==JSON.stringify(n.delay)||o.due!==n.due)){toast(n.delay?'Tu proyecto tardará más de lo habitual':'Tu proyecto sigue en desarrollo');render();return}
  if((n.status==='approved'||n.status==='payment_review')&&$('#priceBox')){
   if(o.price.total!==n.price.total&&o.neg.state===n.neg.state)toast('El precio de tu pedido se actualizó');
   const sg=x=>JSON.stringify([x.price,x.coupon,x.neg,x.proof]);

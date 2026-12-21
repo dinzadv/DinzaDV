@@ -53,13 +53,14 @@ const fromRow = (r: O): O => ({
   id: r.id, keyHash: r.key_hash, type: r.type, title: r.title, details: r.details, email: r.email, status: r.status,
   rejectReason: r.reject_reason, createdAt: r.created_at, base: r.base, extra: r.extra, evalPrice: r.eval_price,
   customPrice: r.custom_price, coupon: r.coupon, neg: r.neg, proof: r.proof, invoice: r.invoice, delivery: r.delivery,
-  delay: r.delay, cancel: r.cancel, edited: r.edited, history: r.history,
+  delay: r.delay, cancel: r.cancel, edited: r.edited, history: r.history, etaDays: r.eta_days, dueAt: r.due_at,
 });
 const toRow = (o: O): O => ({
   title: o.title, details: o.details, email: o.email, status: o.status, reject_reason: o.rejectReason || "",
   base: o.base, extra: o.extra, eval_price: o.evalPrice, custom_price: !!o.customPrice, coupon: o.coupon || null,
   neg: o.neg, proof: o.proof, invoice: o.invoice || null, delivery: o.delivery || null, delay: o.delay || null,
   cancel: o.cancel || null, edited: o.edited || null, history: o.history,
+  eta_days: o.etaDays ?? null, due_at: o.dueAt || null,
 });
 async function getOrder(id: string): Promise<O | null> {
   const { data, error } = await sb.from("orders").select("*").eq("id", id).maybeSingle();
@@ -107,12 +108,14 @@ const publicView = (o: O) => ({
   proof: { state: o.proof.state, note: o.proof.note || "" },
   delivery: o.status === "delivered" ? { link: o.delivery.link, at: o.delivery.at } : null,
   invoice: o.status === "delivered" ? invoiceOf(o) : null, delay: o.delay || null, cancel: o.cancel || null,
+  due: o.status === "in_progress" ? (o.dueAt || null) : null, etaDays: o.etaDays ?? null,
 });
 const adminView = (o: O) => ({
   id: o.id, type: o.type, typeName: CFG.types[o.type].full, title: o.title, details: o.details, email: o.email, status: o.status,
   createdAt: o.createdAt, rejectReason: o.rejectReason || "", coupon: o.coupon, price: pricing(o), neg: o.neg,
   proof: { state: o.proof.state, note: o.proof.note || "", at: o.proof.at || null, amount: o.proof.amount || null, has: !!o.proof.path },
   delivery: o.delivery || null, invoice: invoiceOf(o), delay: o.delay || null, cancel: o.cancel || null, edited: o.edited || null, history: o.history,
+  due: o.dueAt || null, etaDays: o.etaDays ?? null,
 });
 
 /* ---------- límites de uso (por IP, guardada como hash) ---------- */
@@ -365,10 +368,13 @@ async function admin(method: string, path: string, b: O, token: unknown, ipHash:
   if (action === "payment") {
     if (o.status !== "payment_review") throw err(409, "No hay un pago por revisar.");
     if (b.action === "approve") {
+      const days = int(b.days);
+      if (!(days >= 1 && days <= 90)) throw err(400, "Indica en cuántos días entregarás el proyecto (de 1 a 90).");
+      o.etaDays = days; o.dueAt = new Date(Date.now() + days * 864e5).toISOString();
       o.proof.state = "approved"; o.status = "in_progress";
       const { data: n } = await sb.rpc("next_invoice_no");
       o.invoice = { no: "FAC-" + new Date().getFullYear() + "-" + String(n).padStart(4, "0"), issuedAt: now(), warranty: CFG.warrantyDays };
-      log(o, "Pago aprobado · " + o.invoice.no);
+      log(o, "Pago aprobado · " + o.invoice.no + " · entrega en " + days + (days === 1 ? " día" : " días"));
     } else if (b.action === "reject" || b.action === "resend") {
       // reject: el pago nunca llegó. resend: no se pudo verificar; el cliente vuelve a subir el comprobante.
       // En ambos casos se borra la imagen guardada.
@@ -389,8 +395,15 @@ async function admin(method: string, path: string, b: O, token: unknown, ipHash:
   }
   if (action === "postpone") {
     if (o.status !== "in_progress") throw err(409, "Solo puedes posponer un proyecto en curso.");
+    const shift = (d: number) => { o.dueAt = new Date((o.dueAt ? Date.parse(o.dueAt) : Date.now()) + d * 864e5).toISOString(); o.etaDays = Math.max(1, (o.etaDays || 0) + d); };
+    if (o.delay && o.delay.days) shift(-o.delay.days); // se quita el retraso anterior antes de aplicar otro
     if (b.off === true) { o.delay = null; log(o, "Se quitó el aviso de retraso"); }
-    else { const note = str(b.note, 200); o.delay = { at: now(), note }; log(o, "Proyecto pospuesto: tardará más de lo habitual" + (note ? " · " + note : "")); }
+    else {
+      const add = int(b.days), note = str(b.note, 200);
+      if (!(add >= 1 && add <= 90)) throw err(400, "Indica cuántos días más tardarás (de 1 a 90).");
+      shift(add); o.delay = { at: now(), note, days: add };
+      log(o, "Proyecto pospuesto: +" + add + (add === 1 ? " día" : " días") + (note ? " · " + note : ""));
+    }
     return done();
   }
   if (action === "cancel_project") {

@@ -247,9 +247,10 @@ function cardHTML(o){
     const d=o.delivery,run=o.status==='in_progress';
     body+=`<div class="sec"><h3>${run?'Proyecto en curso':'Entrega'}</h3>
      ${run?`<p class="note" style="margin:0 0 8px">El cliente ve «Desarrollando tu proyecto…». <b>Entregado:</b> pega la URL de descarga y se muestra el proyecto con su factura. <b>Posponer:</b> le sale un aviso amarillo de que tardará más de lo habitual. <b>Cancelar:</b> el cliente ve una X, «Comisión cancelada» y que se le devolverá el dinero (${money(p.total)}).</p>
-       ${o.delay?`<p class="note" style="color:var(--warn);margin:0 0 8px">Pospuesto${o.delay.note?': '+esc(o.delay.note):''}. El cliente ve el aviso amarillo.</p>`:''}`:`<div class="kv"><span>Entregado</span><b>${fdt(d.at)}</b></div>`}
+       <div class="kv"><span>Fecha de entrega</span><b>${o.due?fd(o.due)+' · '+o.etaDays+(o.etaDays===1?' día':' días'):'—'}</b></div>
+       ${o.delay?`<p class="note" style="color:var(--warn);margin:0 0 8px">Pospuesto${o.delay.days?' +'+o.delay.days+(o.delay.days===1?' día':' días'):''}${o.delay.note?': '+esc(o.delay.note):''}. El cliente ve el aviso amarillo y la nueva fecha.</p>`:''}`:`<div class="kv"><span>Entregado</span><b>${fdt(d.at)}</b></div>`}
      <input type="url" placeholder="URL de descarga (https://…)" data-f="link" value="${d?esc(d.link):''}">
-     <div class="row"><button class="btn ok" data-a="deliver">${run?'Entregado':'Guardar enlace'}</button>${run?`${o.delay?'<button class="btn warn" data-a="unpostpone">Quitar aviso</button>':'<button class="btn warn" data-a="postpone">Posponer</button>'}<button class="btn bad" data-a="cancel-project">Cancelar</button>`:''}</div></div>`
+     <div class="row"><button class="btn ok" data-a="deliver">${run?'Entregado':'Guardar enlace'}</button>${run?`${o.delay?'<button class="btn warn" data-a="unpostpone">Quitar aviso</button><button class="btn warn" data-a="postpone">Cambiar días</button>':'<button class="btn warn" data-a="postpone">Posponer</button>'}<button class="btn bad" data-a="cancel-project">Cancelar</button>`:''}</div></div>`
   }
   if(o.status==='project_cancelled'){
     const c=o.cancel||{};
@@ -334,10 +335,10 @@ async function onClick(e){
   else if(a==='neg-accept')call=['neg',{action:'accept'}];
   else if(a==='neg-reject'){if(!confirm('¿Rechazar la oferta del cliente?'))return;call=['neg',{action:'reject'}]}
   else if(a==='neg-counter'){const v=val('counter');if(!v)return toast('Escribe el precio que propones');call=['neg',{action:'counter',price:v}]}
-  else if(a==='pay-approve'){if(!confirm('¿Confirmas que el pago de '+money(o.proof.amount||o.price.total)+' ya llegó?'))return;call=['payment',{action:'approve'}]}
+  else if(a==='pay-approve'){if(!confirm('¿Confirmas que el pago de '+money(o.proof.amount||o.price.total)+' ya llegó?'))return;const dd=prompt('¿En cuántos días entregarás el proyecto? (1 a 90)\nEl cliente verá la fecha de entrega calculada desde hoy.','7');if(dd===null)return;if(!(+dd>=1&&+dd<=90))return toast('Escribe un número de días entre 1 y 90');call=['payment',{action:'approve',days:Math.round(+dd)}]}
   else if(a==='pay-resend'){const r=prompt('Mensaje para el cliente (opcional). Verá que debe volver a subir su comprobante o factura de pago porque no se pudo verificar:');if(r===null)return;call=['payment',{action:'resend',note:r}]}
   else if(a==='pay-reject'){const r=prompt('Mensaje para el cliente (opcional). Verá que el pago nunca llegó y que debe pagar de nuevo o contactar a Soporte:');if(r===null)return;call=['payment',{action:'reject',note:r}]}
-  else if(a==='postpone'){const r=prompt('Mensaje opcional para el cliente (por ejemplo, una nueva fecha estimada). El cliente verá un aviso amarillo de que tardará más de lo habitual:');if(r===null)return;call=['postpone',{note:r}]}
+  else if(a==='postpone'){const dd=prompt('¿Cuántos días MÁS vas a tardar? (1 a 90)\nSe suman a la fecha de entrega y el cliente verá la nueva fecha.','3');if(dd===null)return;if(!(+dd>=1&&+dd<=90))return toast('Escribe un número de días entre 1 y 90');const r=prompt('Mensaje opcional para el cliente (por ejemplo, el motivo del retraso):','');if(r===null)return;call=['postpone',{days:Math.round(+dd),note:r}]}
   else if(a==='unpostpone')call=['postpone',{off:true}];
   else if(a==='cancel-project'){if(!confirm('¿Cancelar la comisión? El cliente verá una X, que la comisión fue cancelada y que se le devolverá '+money(o.price.total)+'.'))return;const r=prompt('Motivo de la cancelación (opcional):');if(r===null)return;call=['cancel_project',{reason:r}]}
   else if(a==='deliver'){const v=val('link');if(!v)return toast('Pon la URL de descarga');call=['deliver',{link:v}]}

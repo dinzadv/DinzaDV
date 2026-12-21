@@ -48,6 +48,7 @@ try{
 }catch(e){sb=null}
 
 const PROVIDERS=['google','discord'];
+const okAvatar=u=>typeof u==='string'&&u.length<=300&&/^https:\/\/(cdn\.discordapp\.com|lh3\.googleusercontent\.com)\/[A-Za-z0-9_.\/=?&%-]+$/.test(u);
 function profileOf(session){
   const u=session&&session.user;if(!u)return null;
   const provider=u.app_metadata&&u.app_metadata.provider;
@@ -55,7 +56,8 @@ function profileOf(session){
   const m=u.user_metadata||{};
   const raw=(m.custom_claims&&m.custom_claims.global_name)||m.full_name||m.name||m.user_name||'Usuario';
   const name=String(raw).replace(/[<>&"']/g,'').trim().slice(0,32)||'Usuario';
-  return{provider,name};
+  const av=String(m.avatar_url||m.picture||'');
+  return{provider,name,avatar:okAvatar(av)?av:''};
 }
 let current=null;const listeners=new Set();
 const ready=(async()=>{
@@ -79,12 +81,12 @@ const auth={
 };
 
 /* ---- reseñas (RLS en la base de datos) ---- */
-const reviewView=r=>({id:r.id,name:r.name,provider:r.provider,rating:r.rating,text:r.text,createdAt:r.created_at});
+const reviewView=r=>({id:r.id,name:r.name,provider:r.provider,rating:r.rating,text:r.text,createdAt:r.created_at,avatar:okAvatar(r.avatar_url)?r.avatar_url:''});
 async function reviews(method,path,body){
   if(!sb)throw mkErr(0,'No se pudo conectar con la base de datos.');
   const parts=String(path||'').split('/').filter(Boolean);
   if(method==='GET'&&!parts.length){
-    const{data,error}=await sb.from('reviews').select('id,name,provider,rating,text,created_at').order('created_at',{ascending:false}).limit(100);
+    const{data,error}=await sb.from('reviews').select('id,name,provider,rating,text,created_at,avatar_url').order('created_at',{ascending:false}).limit(100);
     if(error)throw mkErr(500,'No se pudieron cargar las reseñas.');
     return{reviews:(data||[]).map(reviewView)};
   }
@@ -105,7 +107,7 @@ async function reviews(method,path,body){
     const rating=Math.round(Number(b.rating)),text=String(b.text||'').trim();
     if(!(rating>=1&&rating<=5))throw mkErr(400,'Elige de 1 a 5 estrellas.');
     if(text.length<5)throw mkErr(400,'Cuéntanos tu experiencia: escribe al menos 5 caracteres.');
-    const{data,error}=await sb.from('reviews').insert({order_id:String(b.orderId||''),order_key:String(b.key||''),rating,text:text.slice(0,500)}).select('id,name,provider,rating,text,created_at').single();
+    const{data,error}=await sb.from('reviews').insert({order_id:String(b.orderId||''),order_key:String(b.key||''),rating,text:text.slice(0,500)}).select('id,name,provider,rating,text,created_at,avatar_url').single();
     if(error){
       if(error.code==='23505'){if(/one_per_user/.test(error.message||''))throw mkErr(409,'Ya dejaste tu reseña. Solo se permite una por persona.');throw mkErr(409,'Ya dejaste una reseña de esta compra.')}
       if(error.code==='42501'||/row-level security/i.test(error.message||''))throw mkErr(403,'Necesitas una compra con el pago aprobado y haber iniciado sesión con Discord o Google.');
