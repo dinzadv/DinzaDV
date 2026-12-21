@@ -8,18 +8,14 @@ yrs.addEventListener('mouseenter',()=>showPop(true));yrs.addEventListener('mouse
 yrs.addEventListener('click',e=>{e.stopPropagation();showPop(!pop.classList.contains('show'))});
 document.addEventListener('click',()=>showPop(false));
 
-const COUNTER_API='';
 const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'k':String(n);
 async function startCounter(){
   const el=$('#vis');let vid;
   try{vid=localStorage.getItem('dz_vid');if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('dz_vid',vid)}}catch(e){vid=Math.random().toString(36).slice(2)}
-  if(COUNTER_API){try{const r=await fetch(COUNTER_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({vid})});el.textContent=fmt((await r.json()).count);return}catch(e){}}
-  let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
-  if(!db)return;
+  // Cuenta en la base de datos a cada navegador una sola vez, con o sin cuenta.
   try{
-    const ref=db.doc('visitors/'+vid);const s=await ref.get();
-    if(!s.exists)await ref.set({t:Date.now()});
-    db.collection('visitors').onSnapshot(q=>{el.textContent=fmt(Math.max(1,q.docs.length))});
+    const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/count_visit',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({p_vid:vid})});
+    if(r.ok)el.textContent=fmt(Number(await r.json()));
   }catch(e){}
 }
 
@@ -324,6 +320,13 @@ document.addEventListener('click',hideTip);
 window.addEventListener('scroll',hideTip,{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
 (()=>{
+const INTL=[
+ ['Global66 (Colombia)','https://www.global66.com/co/enviar-dinero/mexico/'],
+ ['Global66 (otros países)','https://www.global66.com/'],
+ ['Wise','https://wise.com/'],
+ ['Remitly','https://www.remitly.com/'],
+ ['Western Union','https://www.westernunion.com/']
+];
 const SHOP={
  nu:{titular:'JOSE D CONTRERAS',clabe:'638180010047163143',deposito:''},
  types:{
@@ -511,7 +514,10 @@ function viewConfirm(){
  <p class="hint">${ic(ICO.info,15)}<span>Sirve cualquier banco o cartera con SPEI, a cualquier hora.</span></p>
  <p class="gh">${ic(ICO.store,16)}Depósito en efectivo en tiendas</p><div class="chs">${STORES.map(s=>`<span class="pc st">${ic(ICO.store,15)}${s}</span>`).join('')}</div>
  <p class="hint">${ic(ICO.info,15)}<span>Pide a Soporte el código de depósito. Hasta $5,000 MXN por operación y el comercio puede cobrar comisión. Para montos mayores usa SPEI.</span></p>
- <p class="gh">${ic(ICO.globe,16)}Desde Estados Unidos</p><div class="chs"><span class="pc st">${ic(ICO.send,15)}Félix Pago</span></div></div>
+ <p class="gh">${ic(ICO.globe,16)}Desde Estados Unidos</p><div class="chs"><span class="pc st">${ic(ICO.send,15)}Félix Pago</span></div>
+ <p class="gh">${ic(ICO.globe,16)}Desde Colombia y otros países</p><div class="chs">${INTL.map(x=>`<a class="pc st lk" href="${x[1]}" target="_blank" rel="noopener noreferrer">${ic(ICO.send,15)}${x[0]} ↗</a>`).join('')}</div>
+ <div class="kv wrap"><span>${ic(ICO.user,16)}Teléfono (solo si te lo piden)</span><b class="mono">+52 833 189 6698</b><button class="cp" data-k="phone">Copiar</button></div>
+ <p class="hint">${ic(ICO.info,15)}<span>Toca un servicio para pagar en su web. Envía a la CLABE y titular de arriba; deben llegar exactamente los pesos mexicanos (MXN) de tu pedido. Después sube aquí tu comprobante.</span></p></div>
  <div class="bc" id="proofBox"></div>
  </div></div>${order.status==='approved'?'<button class="blink" id="bCancel">Cancelar pedido</button>':''}`;
  const bc=$('#bCancel');if(bc)bc.onclick=cancelOrder;
@@ -625,7 +631,7 @@ function bindConfirm(){
  $('#cpIn').onkeydown=e=>{if(e.key==='Enter')$('#cpBtn').click()};
  $('#negBtn').onclick=()=>{const s=order.neg.state;if(s==='none'||s==='rejected'){ui.negOpen=!ui.negOpen;ui.negMsg='';renderNeg();if(ui.negOpen){const f=$('#offIn');if(f)f.focus()}}};
  bBody.querySelectorAll('.cp').forEach(b=>b.onclick=()=>{
-  const v={clabe:SHOP.nu.clabe,concept:order.id,amount:String(order.price.total),dep:SHOP.nu.deposito}[b.dataset.k];
+  const v={clabe:SHOP.nu.clabe,concept:order.id,amount:String(order.price.total),dep:SHOP.nu.deposito,phone:'+528331896698'}[b.dataset.k];
   copy(v,b)
  })
 }

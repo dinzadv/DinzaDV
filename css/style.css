@@ -181,7 +181,7 @@ body.out .app,body.out .toast{display:none}
 .lang:hover,.lang:focus-visible{transform:translateY(-3px);border-color:#444;background:#2e2e2e;outline:0}
 .li{width:44px;height:44px;display:grid;place-items:center}
 .li img{width:44px;height:44px;object-fit:contain;pointer-events:none}
-.li img.lw{filter:invert(1)}
+.li img.lw,.li img.inv{filter:invert(1);background:none;border-radius:0;padding:0;margin:0;animation:none;box-shadow:none}
 .li svg{width:100%;height:100%;display:block}
 .li .fb{font-size:15px;font-weight:800;color:#ddd;letter-spacing:.5px}
 .ltip{position:fixed;left:0;top:0;z-index:60;width:228px;background:#2f2f2f;border:1px solid #3d3d3d;border-radius:20px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.5);opacity:0;transform:translateY(6px) scale(.97);pointer-events:none;transition:opacity .18s,transform .18s}
@@ -513,3 +513,6 @@ section{padding:0 56px;margin-top:56px}
 
 .pc i img,.nul img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;padding:3px;box-sizing:border-box}
 .nul img{padding:6px;background:#820ad1}
+
+a.pc.lk{color:inherit;text-decoration:none;cursor:pointer;border:1px solid #555}
+a.pc.lk:hover{background:#444}
