@@ -16,7 +16,8 @@ const CFG={
   types:{
     addons:{name:'Add-On',full:'Comisión de Add-Ons',base:350},
     web:{name:'Web',full:'Comisión de Web',base:500},
-    modelo3d:{name:'Modelo 3D',full:'Comisión de Modelo 3D',base:250}
+    modelo3d:{name:'Modelo 3D',full:'Comisión de Modelo 3D',base:250},
+    discordbot:{name:'Bot de Discord',full:'Comisión de Bots De Discord',base:400}
   }
 };
 

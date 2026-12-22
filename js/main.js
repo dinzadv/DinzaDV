@@ -21,6 +21,7 @@ async function startCounter(){
 const ov=$('#ov'),SHARE_URL=location.href.split('#')[0],MAIL='dinzadv@gmail.com';
 const showView=v=>document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.v!==v);
 const closeSheet=()=>{ov.classList.remove('open');document.body.style.overflow=''};
+{const lb=$('#langBtn');if(lb){$('#langName').textContent=I18N.lang==='en'?'Español':'English';lb.onclick=()=>I18N.toggle()}}
 $('#moreBtn').onclick=()=>{showView('main');ov.classList.add('open');document.body.style.overflow='hidden'};
 ov.onclick=e=>{if(e.target===ov)closeSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('#lb').classList.remove('open')}});
@@ -31,7 +32,7 @@ async function copy(txt,btn){
 $('#shareUrl').value=SHARE_URL;
 $('#copyUrl').onclick=e=>copy(SHARE_URL,e.currentTarget);
 $('#copyMail').onclick=e=>copy(MAIL,e.currentTarget);
-const q=encodeURIComponent,msg=q('Mira el perfil de DinzaDV'),u=q(SHARE_URL);
+const q=encodeURIComponent,msg=q(I18N.t('Mira el perfil de DinzaDV')),u=q(SHARE_URL);
 const sv=p=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const bi=p=>`<svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="${p}"/></svg>`;
 const NETS=[
@@ -326,7 +327,8 @@ const SHOP={
  types:{
   addons:{name:'Add-On',art:'del Add-On',full:'Comisión de Add-Ons',color:'#7bd88f',icon:'<path d="M6.500 5H10V4a2 2 0 0 1 4 0v1h3.500A1.500 1.500 0 0 1 19 6.500V10h-1a2 2 0 0 0 0 4h1v3.500a1.500 1.500 0 0 1-1.500 1.500H14v-1a2 2 0 0 0-4 0v1H6.500A1.500 1.500 0 0 1 5 17.500V14h1a2 2 0 0 0 0-4H5V6.500A1.500 1.500 0 0 1 6.500 5z"/>'},
   web:{name:'Web',art:'de la Web',full:'Comisión de Web',color:'#8ec5ff',icon:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'},
-  modelo3d:{name:'Modelo 3D',art:'del Modelo 3D',full:'Comisión de Modelo 3D',color:'#ffd479',icon:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/>'}}
+  modelo3d:{name:'Modelo 3D',art:'del Modelo 3D',full:'Comisión de Modelo 3D',color:'#ffd479',icon:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/>'},
+  discordbot:{name:'Bot de Discord',art:'del Bot de Discord',full:'Comisión de Bots De Discord',color:'#8c9eff',icon:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13.500h.01M15 13.500h.01M9.500 16.500h5"/><circle cx="12" cy="3.500" r="1"/>'}}
 };
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cut=(s,n)=>s.length>n?s.slice(0,n).trimEnd()+'…':s;
@@ -340,12 +342,28 @@ function detectarPais(){
 let pais,tasas=null;
 try{pais=localStorage.getItem('dz_pais')}catch(e){}
 if(!PAISES[pais])pais=detectarPais();
+<<<<<<< 564739f0dc1a4e9f0fc7567738c78caf1459d78a
 const local=v=>{const c=PAISES[pais][1],t=tasas&&tasas[c];if(c==='MXN'||!t)return'';return' (≈ '+c+' '+(Number(v)*t).toLocaleString('es-MX',{maximumFractionDigits:['COP','CLP','PYG','ARS','CRC'].includes(c)?0:2})+')'};
 const money=v=>'$'+Number(v).toLocaleString('es-MX')+' MXN'+local(v);
 const selPais=()=>`<label class="pais">Tu país<select id="selPais">${Object.entries(PAISES).map(([k,x])=>`<option value="${k}"${k===pais?' selected':''}>${x[0]} · ${x[1]}</option>`).join('')}</select></label><p class="hint">La conversión es aproximada; el pago debe llegar en MXN exactos. <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></p>`;
 document.addEventListener('change',e=>{if(e.target.id!=='selPais')return;pais=e.target.value;try{localStorage.setItem('dz_pais',pais)}catch(x){}renderPrice()});
 fetch('https://open.er-api.com/v6/latest/MXN').then(r=>r.json()).then(j=>{if(j.result==='success'){tasas=j.rates;if($('#priceBox'))renderPrice()}}).catch(()=>{});
 const fdate=d=>new Date(d).toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+=======
+const NOFRAC=['COP','CLP','PYG','ARS','CRC'];
+const fxTxt=v=>{const c=PAISES[pais][1],t=tasas&&tasas[c];if(c==='MXN'||!t)return'';return'≈ '+c+' '+(Number(v)*t).toLocaleString(I18N.loc,{maximumFractionDigits:NOFRAC.includes(c)?0:2})};
+const local=v=>{const x=fxTxt(v);return x?' ('+x+')':''};
+const mxn=v=>'$'+Number(v).toLocaleString(I18N.loc)+' MXN';
+const money=v=>mxn(v)+local(v);
+/* Para pantallas (HTML): monto en MXN y, debajo, la equivalencia en la moneda del país */
+const moneyH=v=>{const x=fxTxt(v);return mxn(v)+(x?`<small class="fx">${x}</small>`:'')};
+const selPais=()=>`<label class="pais">Tu país<select id="selPais">${Object.entries(PAISES).map(([k,x])=>`<option value="${k}"${k===pais?' selected':''}>${x[0]} · ${x[1]}</option>`).join('')}</select></label>
+ <p class="hint">${ic(ICO.info,15)}<span>La conversión es aproximada; el pago debe llegar en MXN exactos.</span></p>
+ <p class="credit">${ic(ICO.dollar,14)}<span>Tasas de cambio · <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">Rates By Exchange Rate API</a></span></p>`;
+document.addEventListener('change',e=>{if(e.target.id!=='selPais')return;pais=e.target.value;try{localStorage.setItem('dz_pais',pais)}catch(x){}renderPrice()});
+fetch('https://open.er-api.com/v6/latest/MXN').then(r=>r.json()).then(j=>{if(j.result==='success'){tasas=j.rates;if($('#priceBox'))renderPrice()}}).catch(()=>{});
+const fdate=d=>new Date(d).toLocaleDateString(I18N.loc,{day:'numeric',month:'long',year:'numeric'});
+>>>>>>> Update style.css, discord-bot.png and five other files
 const ic=(p,s=20,w=1.9)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const CHK=(s=16)=>`<svg class="ckm" width="${s}" height="${s}" viewBox="0 0 24 24"><path class="ckp" pathLength="1" d="M5.500 12.500l4.200 4.200L18.500 8"/></svg>`;
 const okc=(s=22)=>`<span class="okc" style="width:${s+14}px;height:${s+14}px">${CHK(s)}</span>`;
@@ -396,7 +414,7 @@ const T=()=>SHOP.types[(order||{type:curType}).type];
 const LIVE=['pending','approved','payment_review','in_progress'];
 
 async function call(method,path,body){
- if(!window.DZ)throw new Error('No se cargó js/store.js. Revisa que la carpeta js/ esté completa.');
+ if(!window.DZ)throw new Error(I18N.t('No se cargó js/store.js. Revisa que la carpeta js/ esté completa.'));
  return window.DZ.orders(method,path,body)
 }
 const upload=(path,body,onp)=>new Promise((res,rej)=>{
@@ -412,7 +430,7 @@ async function act(action,body){
 stepsEl.querySelectorAll('li').forEach((li,i)=>{li.querySelector('.sn').innerHTML=`<span class="i-ic">${ic([ICO.send,ICO.receipt,ICO.box][i],20)}</span><span class="i-ck">${CHK(20)}</span><span class="i-x">${ic(XI,20,2.6)}</span>`});
 function setStepper(n,all,rej,warn){const rs=rej===true?1:rej||0;stepsEl.querySelectorAll('li').forEach(li=>{const s=+li.dataset.s;li.className=rs&&s===rs?'rej':all||s<n?'done':(s===n&&!rs)?'cur'+(warn?' warn':''):''})}
 const statusHTML=(k,t,s)=>`<div class="stat">${k==='ok'?okc(40).replace('class="okc"','class="okc okbig"').replace(/style="[^"]*"/,''):'<span class="spinbig"></span>'}<h4>${t}</h4><p>${s}</p></div>`;
-const supportHref=(extra)=>`mailto:${MAIL}?subject=${encodeURIComponent('Soporte - Pedido '+order.id)}&body=${encodeURIComponent(`Hola, escribo por mi pedido ${order.id}.\n\nTipo: ${T().full}\nProyecto: ${order.title}\n${extra||''}\n`)}`;
+const supportHref=(extra)=>`mailto:${MAIL}?subject=${encodeURIComponent(I18N.t('Soporte - Pedido')+' '+order.id)}&body=${encodeURIComponent(`${I18N.t('Hola, escribo por mi pedido')} ${order.id}.\n\n${I18N.t('Tipo')}: ${I18N.t(T().full)}\n${I18N.t('Proyecto')}: ${order.title}\n${extra||''}\n`)}`;
 
 function render(){
  if(!order){setStepper(1);viewForm();bBody.scrollTop=0;return}
@@ -492,7 +510,7 @@ function viewCancelled(){
  bBody.innerHTML=`<div class="stat"><span class="xbig">${ic(XI,42,2.8)}</span><h4>Comisión cancelada</h4><p>Tu comisión fue cancelada. Se te devolverá tu dinero.</p></div>
  <div class="nbox bad">${ic(ICO.info,18)}<div><b>Reembolso: ${money(c.amount!=null?c.amount:order.price.total)}</b>${c.reason?`<span>${esc(c.reason)}</span>`:''}<span>Escribe a Soporte con tu código <b class="mono">${order.id}</b> para coordinar la devolución.</span></div></div>
  <div class="bc ordc" style="--tc:${t.color}"><span class="bti">${ic(t.icon,22)}</span><div><b class="ot">${esc(order.title)}</b><p class="od">${esc(cut(order.details,120))}</p><small>${t.full} · ${order.id}</small></div></div>
- <div class="bc"><div class="duo"><a class="b2" href="${supportHref('Mi comisión fue cancelada y quiero coordinar mi reembolso de '+money(c.amount!=null?c.amount:order.price.total)+'.\n')}">${ic(ICO.mail,20)}Contactar con el Soporte</a><button class="b2 alt" id="newOrd">${ic(ICO.plus,20,2.1)}Nuevo pedido</button></div></div>`;
+ <div class="bc"><div class="duo"><a class="b2" href="${supportHref(I18N.t('Mi comisión fue cancelada y quiero coordinar mi reembolso de')+' '+money(c.amount!=null?c.amount:order.price.total)+'.\n')}">${ic(ICO.mail,20)}Contactar con el Soporte</a><button class="b2 alt" id="newOrd">${ic(ICO.plus,20,2.1)}Nuevo pedido</button></div></div>`;
  $('#newOrd').onclick=()=>{forgetOrder();order=null;draft=newDraft(curType);ui=newUI();render()}
 }
 
@@ -570,9 +588,15 @@ function renderEdit(){
 function renderPrice(){
  const p=order.price,r=(a,b,cl)=>`<div class="prow ${cl||''}"><span>${a}</span><b>${b}</b></div>`;
  let rows='';
+<<<<<<< 564739f0dc1a4e9f0fc7567738c78caf1459d78a
  if(p.negotiated){rows=r('Precio evaluado',money(p.evalPrice),'was')+r(`${ic(ICO.tag,16)}Precio negociado ${tk(14)}`,money(p.total),'ok')}
  else{rows=p.custom?r('Precio asignado',money(p.evalPrice)):r('Precio base',money(p.base));if(!p.custom&&p.extra)rows+=r('Complejidad del pedido','+'+money(p.extra));if(order.coupon)rows+=r(`${ic(ICO.coupon,16)}Cupón ${esc(order.coupon.code)} (−${order.coupon.pct}%) ${tk(14)}`,'−'+money(p.disc),'ok')}
  $('#priceBox').innerHTML=`<h5>${ic(ICO.dollar,20)}Precio evaluado ${tk(18)}</h5>${rows}<div class="ptot"><span>Total a pagar</span><b id="totV">${money(p.total)}</b></div>`+selPais();
+=======
+ if(p.negotiated){rows=r('Precio evaluado',moneyH(p.evalPrice),'was')+r(`${ic(ICO.tag,16)}Precio negociado ${tk(14)}`,moneyH(p.total),'ok')}
+ else{rows=p.custom?r('Precio asignado',moneyH(p.evalPrice)):r('Precio base',moneyH(p.base));if(!p.custom&&p.extra)rows+=r('Complejidad del pedido','+'+moneyH(p.extra));if(order.coupon)rows+=r(`${ic(ICO.coupon,16)}Cupón ${esc(order.coupon.code)} (−${order.coupon.pct}%) ${tk(14)}`,'−'+moneyH(p.disc),'ok')}
+ $('#priceBox').innerHTML=`<h5>${ic(ICO.dollar,20)}Precio evaluado ${tk(18)}</h5>${rows}<div class="ptot"><span>Total a pagar</span><b id="totV">${moneyH(p.total)}</b></div>`+selPais();
+>>>>>>> Update style.css, discord-bot.png and five other files
  const am=$('#nuAmt');if(am)am.textContent=money(p.total);
  const sa=$('#supA');if(sa)sa.href=supportHref(`Precio actual: ${money(p.total)}\n`)
 }

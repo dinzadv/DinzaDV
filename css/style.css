@@ -126,6 +126,7 @@ section{padding:0 24px;margin-top:34px}
 .com:hover{background:var(--card)}
 .com:active{transform:none}
 .ctop{display:flex;gap:14px;align-items:center}
+.xp{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:4px 11px 4px 8px;border-radius:999px;background:var(--lvb);border:1px solid var(--lv);color:var(--lv);font-size:12px;font-weight:700}
 .cimg{width:68px;height:68px;border-radius:18px;background:#333;padding:12px;object-fit:contain;image-rendering:pixelated;flex:none}
 .ctx h4{margin:0 0 4px;font-size:16px;font-weight:700}
 .ctx p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.45}
@@ -228,7 +229,7 @@ section{padding:0 56px;margin-top:56px}
 #reviews{margin:0 -56px;padding:0 56px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
 .review{width:360px;padding:20px 22px}
 .review p{font-size:15px}
-.coms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.coms{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .com{padding:22px;gap:20px;justify-content:space-between}
 .ctop{align-items:flex-start;gap:16px}
 .cimg{width:80px;height:80px}
@@ -514,6 +515,18 @@ section{padding:0 56px;margin-top:56px}
 a.pc.lk{color:inherit;text-decoration:none;cursor:pointer;border:1px solid #555}
 a.pc.lk:hover{background:#444}
 
+<<<<<<< 564739f0dc1a4e9f0fc7567738c78caf1459d78a
 .pais{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:13px}
+=======
+.prow b{text-align:right}
+.fx{display:block;margin-top:2px;font-size:11.5px;font-weight:600;color:#8d8d8d;letter-spacing:0}
+.ptot b{text-align:right;line-height:1.15}
+.ptot .fx{font-size:13.5px;color:#a3a3a3}
+.pais{display:flex;flex-direction:column;gap:6px;margin-top:14px;font-size:13px}
+.credit{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 0;padding-top:12px;border-top:1px solid #353535;font-size:11.5px;line-height:1.4;color:#7d7d7d;text-align:center}
+.credit svg{flex:none;opacity:.8}
+.credit a{color:#a8b4ff;text-decoration:none;border-bottom:1px dotted rgba(168,180,255,.55)}
+.credit a:hover{color:#fff;border-color:#fff}
+>>>>>>> Update style.css, discord-bot.png and five other files
 .pais select{background:#363636;color:#fff;border:1px solid #555;border-radius:10px;padding:10px;font-size:16px}
 #totV{text-align:right}
