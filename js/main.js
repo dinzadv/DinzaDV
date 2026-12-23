@@ -10,15 +10,21 @@ yrs.addEventListener('click',e=>{e.stopPropagation();showPop(!pop.classList.cont
 document.addEventListener('click',()=>showPop(false));
 
 const fmt=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace('.0','')+'k':String(n);
+const rpc=(fn,body)=>fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify(body||{})});
+// Muestra el total a todos (sin sesión ni cookies); no registra nada.
+async function showVisits(){
+  try{const r=await rpc('get_visits');if(r.ok){const n=Number(await r.json());if(n>0)$('#vis').textContent=fmt(n)}}catch(e){}
+}
+// Registra la visita (una por navegador) solo tras aceptar cookies; con o sin cuenta.
 async function startCounter(){
   const el=$('#vis');let vid;
   try{vid=localStorage.getItem('dz_vid');if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('dz_vid',vid)}}catch(e){vid=Math.random().toString(36).slice(2)}
-  // Cuenta en la base de datos a cada navegador una sola vez, con o sin cuenta.
   try{
-    const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/count_visit',{method:'POST',headers:{'Content-Type':'application/json',apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY},body:JSON.stringify({p_vid:vid})});
+    const r=await rpc('count_visit',{p_vid:vid});
     if(r.ok)el.textContent=fmt(Number(await r.json()));
   }catch(e){}
 }
+showVisits();
 
 const ov=$('#ov'),SHARE_URL=location.href.split('#')[0],MAIL='dinzadv@gmail.com';
 const showView=v=>document.querySelectorAll('.view').forEach(x=>x.hidden=x.dataset.v!==v);
