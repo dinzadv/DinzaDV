@@ -1,3 +1,4 @@
+if(!window.I18N)window.I18N={lang:'es',loc:'es-MX',t:function(x){return x},toggle:function(){}};
 const BANNER="images/banner.gif";
 const $=s=>document.querySelector(s);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.i);toast.i=setTimeout(()=>t.classList.remove('show'),1800)}
